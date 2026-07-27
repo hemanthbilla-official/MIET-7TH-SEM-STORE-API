@@ -1,23 +1,33 @@
-const {
-    getAllProducts,
-    getProductById,
-    getProductsByCategory,
-    getProductCount,
-    getProductTitles,
-    getAffordableProducts
-}
-    = require("./productService")
+const express = require("express")
+const { getAllProducts, getProductById } = require('./productService')
 
-console.log(getAllProducts())
+const app = express()
+const PORT = 3000
 
-console.log("Product by id : 1")
-console.log(getProductById(1))
+app.get('/', (request, response) => {
+    return response.json({
+        "message": "Store API is running"
+    })
+})
+app.get('/products', (request, response) => {
+    const products = getAllProducts()
+    return response.json(products)
+})
+app.get('/products/:id', (request, response) => {
+    const { id } = request.params // equivalent to const id = req.params.id
+    const product = getProductById(Number(id))
+    if (!product) {
+        return response.status(404).json({
+            "error": "Product not found"
+        })
+    }
+    return response.json(product)
+})
 
-console.log('Products by category : electronics')
-console.log(getProductsByCategory("electronics"))
-
-console.log(`Count of products : ${getProductCount()}`)
-
-console.log(`Product titles : ${getProductTitles()}`)
-
-console.log(getAffordableProducts(1000))
+app.listen(PORT, (err) => {
+    if (err) {
+        console.log(err);
+        return
+    }
+    console.log(`Server started at http://localhost:${PORT}`)
+})

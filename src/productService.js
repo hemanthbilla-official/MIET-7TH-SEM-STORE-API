@@ -1,12 +1,11 @@
-/**
- * getAllProducts()
- * getProductById(productId)
- * getProductsByCategory(category)
- */
 const products = require("./productData")
 
 function getAllProducts() {
     return products
+}
+
+function isEven(number){
+    return number % 2 === 0 
 }
 
 function getProductById(productId) {
