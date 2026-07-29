@@ -42,7 +42,7 @@ const productSchema = new mongoose.Schema({
     },
     image: {
         type: String,
-        requried: true,
+        required: true,
         trim: true
     },
     rating: {
