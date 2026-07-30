@@ -6,7 +6,7 @@ async function hashMyPassword() {
     const hashedPassword = await bcrypt.hash(password, 12)
     console.log(`Original Password : ${password}`)
     console.log(`Hashed Password : ${hashedPassword}`)
-    const isValidPassword = await bcrypt.compare("Hemanth", hashedPassword)
+    const isValidPassword = await bcrypt.compare(password, hashedPassword)
     console.log(isValidPassword)
 }
 hashMyPassword()
