@@ -1,5 +1,6 @@
 const bcrypt = require("bcrypt")
 const User = require('../models/user.model')
+const generateToken = require("../utils/generateToken")
 
 async function registerUser(request, response) {
     try {
@@ -82,8 +83,10 @@ async function loginUser(request, response) {
                 message: "Invalid email or password"
             })
         }
+        const token = generateToken(user._id)
         return response.json({
             message: "Login successful",
+            token,
             user: {
                 id: user._id,
                 name: user.name,
@@ -99,6 +102,17 @@ async function loginUser(request, response) {
     }
 }
 
+async function getCurrentUser(request, response) {
+    return response.status(200).json({
+        user: {
+            id: request.user.id,
+            name: request.user.name,
+            email: request.user.email,
+            role: request.user.role
+        }
+    })
+}
+
 module.exports = {
-    registerUser, loginUser
+    registerUser, loginUser, getCurrentUser
 }
