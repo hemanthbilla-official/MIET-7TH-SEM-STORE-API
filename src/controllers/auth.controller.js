@@ -105,7 +105,7 @@ async function loginUser(request, response) {
 async function getCurrentUser(request, response) {
     return response.status(200).json({
         user: {
-            id: request.user.id,
+            id: request.user._id,
             name: request.user.name,
             email: request.user.email,
             role: request.user.role
