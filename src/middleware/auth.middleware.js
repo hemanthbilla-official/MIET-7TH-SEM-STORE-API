@@ -30,6 +30,18 @@ async function protect(request, response, next) {
         })
     }
 }
+
+function authorize(...allowedRoles) {
+    return function (request, response, next) {
+        if (!allowedRoles.includes(request.user.role)) {
+            return response.status(403).json({
+                "message": "You are not authorized to perform this action"
+            })
+        }
+        next()
+    }
+}
+
 module.exports = {
-    protect
+    protect, authorize
 }

@@ -6,13 +6,17 @@ const {
     updateProduct,
     deleteProduct
 } = require('../controllers/product.controller')
+const { protect, authorize } = require('../middleware/auth.middleware')
 
 const router = express.Router()
 
 router.get('/', getAllProducts)
 router.get('/:id', getProductById)
-router.post('/', createProduct)
-router.put('/:id',updateProduct)
-router.delete('/:id',deleteProduct)
+
+router.post('/', protect, authorize("admin"), createProduct)
+router.put('/:id', protect, authorize("admin"), updateProduct)
+router.delete('/:id', protect, authorize("admin"), deleteProduct)
+
+
 module.exports = router
 
