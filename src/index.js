@@ -1,16 +1,18 @@
 require("dotenv").config()
 const express = require("express")
+const cors = require("cors")
 const connectDatabase = require('./config/database')
 const productRoutes = require('./routes/product.route')
 const authRoutes = require('./routes/auth.route')
-
 const PORT = 3000
-
 const app = express()
+app.use(cors({
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}))
+
 app.use(express.json())
-
-// POST http://localhost:3000/api/auth/login
-
 app.use('/api/products', productRoutes)
 app.use('/api/auth', authRoutes)
 
